@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Favorite Person🩷</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: "Comic Sans MS", "Comic Sans", cursive, Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      position:relative;
+
+      /* LANGIT MALAM KOTA */
+      background: linear-gradient(
+        to bottom,
+        #070a24 0%,
+        #14185a 35%,
+        #4a2a86 65%,
+        #c4488f 88%,
+        #ff8fb1 100%
+      );
+    }
+
+    /* ⭐ BINTANG */
+    .stars{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:60%;
+      pointer-events:none;
+      z-index:0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 6% 12%, #fff, transparent),
+        radial-gradient(1px 1px at 14% 30%, #fff, transparent),
+        radial-gradient(2px 2px at 22% 8%, #fff, transparent),
+        radial-gradient(1px 1px at 30% 24%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 38% 14%, #fff, transparent),
+        radial-gradient(1px 1px at 46% 36%, #fff, transparent),
+        radial-gradient(2px 2px at 54% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 62% 28%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 70% 16%, #fff, transparent),
+        radial-gradient(1px 1px at 78% 40%, #fff, transparent),
+        radial-gradient(2px 2px at 86% 22%, #fff, transparent),
+        radial-gradient(1px 1px at 93% 34%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 10% 46%, #fff, transparent),
+        radial-gradient(1px 1px at 26% 50%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 58% 48%, #fff, transparent),
+        radial-gradient(1px 1px at 82% 52%, #fff, transparent);
+      animation:starTwinkle 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes starTwinkle{
+      from{ opacity:.45; }
+      to{ opacity:1; }
+    }
+
+    /* 🌙 BULAN */
+    .moon{
+      position:absolute;
+      top:50px;
+      right:70px;
+      width:140px;
+      height:140px;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(200,200,220,.55) 0 10px, transparent 11px),
+        radial-gradient(circle at 65% 60%, rgba(200,200,220,.5) 0 14px, transparent 15px),
+        radial-gradient(circle at 45% 75%, rgba(200,200,220,.45) 0 8px, transparent 9px),
+        #fff6d8;
+      box-shadow:0 0 0 8px rgba(255,246,216,.15), 0 0 40px rgba(255,246,216,.7), 0 0 100px rgba(255,246,216,.35);
+      animation:sunFloat 4s ease-in-out infinite;
+      z-index:1;
+    }
+
+    /* 🏙️ KOTA */
+    .city{
+      position:absolute;
+      bottom:0;
+      left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+    }
+
+    .b{
+      position:absolute;
+      bottom:0;
+    }
+
+    .back{
+      background:linear-gradient(to top, #2a2a72, #1d1d58);
+      z-index:1;
+    }
+
+    .front{
+      background:linear-gradient(to top, #0a0c26, #151845);
+      z-index:2;
+    }
+
+    /* JENDELA MENYALA */
+    .b::after{
+      content:"";
+      position:absolute;
+      inset:14px 10px 10px 10px;
+      background:repeating-linear-gradient(90deg, #ffd97a 0 6px, transparent 6px 14px);
+      -webkit-mask-image:repeating-linear-gradient(180deg, #000 0 8px, transparent 8px 18px);
+      mask-image:repeating-linear-gradient(180deg, #000 0 8px, transparent 8px 18px);
+      opacity:.85;
+      animation:windowGlow 5s ease-in-out infinite;
+    }
+
+    .back::after{
+      background:repeating-linear-gradient(90deg, #9fd8ff 0 6px, transparent 6px 14px);
+      opacity:.5;
+    }
+
+    .front.pink::after{
+      background:repeating-linear-gradient(90deg, #ff9ecf 0 6px, transparent 6px 14px);
+    }
+
+    .b:nth-child(2n)::after{ animation-delay:-1.5s; }
+    .b:nth-child(3n)::after{ animation-delay:-3s; }
+    .b:nth-child(5n)::after{ animation-delay:-4.2s; }
+
+    @keyframes windowGlow{
+      0%,100%{ opacity:.9; }
+      50%{ opacity:.5; }
+    }
+
+    /* LAMPU ANTENA */
+    .antenna::before{
+      content:"";
+      position:absolute;
+      top:-14px;
+      left:50%;
+      width:6px;
+      height:6px;
+      margin-left:-3px;
+      border-radius:50%;
+      background:#ff3b5c;
+      box-shadow:0 0 10px 3px rgba(255,59,92,.8);
+      animation:blink 1.6s ease-in-out infinite;
+    }
+
+    @keyframes blink{
+      0%,100%{ opacity:1; }
+      50%{ opacity:.15; }
+    }
+
+    /* JALAN */
+    .ground{
+      position:absolute;
+      bottom:0;
+      left:0;
+      width:100%;
+      height:26px;
+      background:#05061a;
+      box-shadow:0 -2px 16px rgba(255,111,168,.7);
+      z-index:3;
+    }
+
+    /* ✨ BOKEH LAMPU KOTA */
+    .bokeh{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(2px);
+      z-index:3;
+      pointer-events:none;
+      animation:bokehFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes bokehFloat{
+      0%,100%{ transform:translateY(0); opacity:.55; }
+      50%{ transform:translateY(-18px); opacity:1; }
+    }
+
+    /* 🔊 MUSIC CONTROL */
+    .music-control{
+      position:fixed;
+      top:20px;
+      left:20px;
+      z-index:999;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:10px 14px;
+      border-radius:40px;
+      background:rgba(0,0,0,0.35);
+      backdrop-filter:blur(8px);
+      cursor:pointer;
+    }
+
+    /* 💿 VINYL */
+    .vinyl{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background: radial-gradient(circle at center,
+        #111 20%,
+        #333 40%,
+        #000 70%
+      );
+      position:relative;
+
+      animation: spin 2s linear infinite;
+    }
+
+    /* lubang tengah */
+    .vinyl::after{
+      content:"";
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:10px;
+      height:10px;
+      background:#999;
+      border-radius:50%;
+      transform:translate(-50%, -50%);
+    }
+
+    /* pause state */
+    .paused .vinyl{
+      animation-play-state: paused;
+      opacity:0.5;
+    }
+
+    /* ROTATION */
+    @keyframes spin{
+      from{transform:rotate(0deg);}
+      to{transform:rotate(360deg);}
+    }
+
+    /* TEXT */
+    .music-title{
+      color:white;
+      font-size:14px;
+      font-weight:bold;
+      white-space:nowrap;
+    }
+
+    /* TITLE */
+    .title{
+      position:absolute;
+      top:30px;
+      left:50%;
+      transform:translateX(-50%);
+      font-size:42px;
+      color:white;
+      font-weight:bold;
+      letter-spacing:2px;
+      text-shadow:3px 3px 0px #ff4f81, 6px 6px 12px rgba(0,0,0,0.3);
+      z-index:10;
+    }
+
+    .note-paper{
+      background:#fffaf0;
+      padding:20px 35px;
+      border-radius:18px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.35),
+      inset 0 0 10px rgba(255,192,203,0.25);
+      border:3px dashed #ffb6c1;
+      margin-bottom:30px;
+      transform:rotate(-2deg);
+      animation:paperFloat 3s ease-in-out infinite;
+    }
+
+    .note{
+      font-size:24px;
+      color:#ff4f81;
+      margin-bottom:10px;
+    }
+
+    .note-desc{
+      font-size:16px;
+      color:#777;
+      line-height:1.5;
+    }
+
+    .container{
+      text-align:center;
+      position:relative;
+      z-index:5;
+      margin-top:120px;
+    }
+
+    .btn{
+      padding:18px 45px;
+      border:none;
+      border-radius:50px;
+      background:#ff4f81;
+      color:white;
+      font-size:24px;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 0 20px rgba(255,79,129,0.7);
+      animation:buttonFloat 2s ease-in-out infinite;
+    }
+
+    .btn:hover{
+      background:#ff2e6f;
+      transform:scale(1.08);
+    }
+
+    @keyframes sunFloat{
+      0%,100%{transform:translateY(0px);}
+      50%{transform:translateY(-10px);}
+    }
+
+    @keyframes buttonFloat{
+      0%,100%{transform:translateY(0px);}
+      50%{transform:translateY(-8px);}
+    }
+
+    @keyframes paperFloat{
+      0%,100%{transform:translateY(0px) rotate(-2deg);}
+      50%{transform:translateY(-6px) rotate(1deg);}
+    }
+
+    /* 💖 LOVE EFFECT */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      color: #ff4f81;
+      animation: fallLove linear forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @keyframes fallLove {
+      0% {
+        transform: translateY(-10px) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔊 MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="music/beabadoobee - If You Want To.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- MUSIC UI -->
+  <div class="music-control" onclick="toggleMusic()">
+    <div class="vinyl"></div>
+    <span class="music-title">If You Want To - beabadoobee</span>
+  </div>
+
+  <h1 class="title">For My Favorite Person :3 💖</h1>
+
+  <!-- 🌌 LANGIT -->
+  <div class="stars"></div>
+  <div class="moon"></div>
+
+  <!-- 🏙️ CITY LIGHT -->
+  <div class="city">
+    <!-- gedung belakang -->
+    <div class="b back antenna" style="left:2%;  width:90px;  height:230px;"></div>
+    <div class="b back"         style="left:9%;  width:70px;  height:280px;"></div>
+    <div class="b back"         style="left:16%; width:100px; height:200px;"></div>
+    <div class="b back antenna" style="left:25%; width:80px;  height:300px;"></div>
+    <div class="b back"         style="left:33%; width:110px; height:240px;"></div>
+    <div class="b back antenna" style="left:43%; width:70px;  height:330px;"></div>
+    <div class="b back"         style="left:50%; width:100px; height:220px;"></div>
+    <div class="b back"         style="left:59%; width:90px;  height:290px;"></div>
+    <div class="b back antenna" style="left:67%; width:110px; height:210px;"></div>
+    <div class="b back"         style="left:76%; width:80px;  height:320px;"></div>
+    <div class="b back"         style="left:84%; width:100px; height:250px;"></div>
+    <div class="b back antenna" style="left:92%; width:90px;  height:270px;"></div>
+
+    <!-- gedung depan -->
+    <div class="b front"      style="left:-1%; width:120px; height:150px;"></div>
+    <div class="b front pink" style="left:8%;  width:90px;  height:190px;"></div>
+    <div class="b front"      style="left:17%; width:110px; height:140px;"></div>
+    <div class="b front pink" style="left:28%; width:80px;  height:210px;"></div>
+    <div class="b front"      style="left:37%; width:120px; height:160px;"></div>
+    <div class="b front pink" style="left:48%; width:90px;  height:200px;"></div>
+    <div class="b front"      style="left:58%; width:110px; height:150px;"></div>
+    <div class="b front pink" style="left:69%; width:90px;  height:220px;"></div>
+    <div class="b front"      style="left:79%; width:120px; height:170px;"></div>
+    <div class="b front pink" style="left:90%; width:100px; height:200px;"></div>
+  </div>
+
+  <div class="ground"></div>
+
+  <!-- ✨ BOKEH -->
+  <div class="bokeh" style="left:6%;  bottom:60px;  width:50px; height:50px; background:radial-gradient(circle, rgba(255,200,120,.8), rgba(255,200,120,0) 70%);"></div>
+  <div class="bokeh" style="left:18%; bottom:110px; width:34px; height:34px; background:radial-gradient(circle, rgba(255,120,190,.8), rgba(255,120,190,0) 70%); animation-delay:-2s;"></div>
+  <div class="bokeh" style="left:30%; bottom:50px;  width:60px; height:60px; background:radial-gradient(circle, rgba(140,210,255,.7), rgba(140,210,255,0) 70%); animation-delay:-4s;"></div>
+  <div class="bokeh" style="left:44%; bottom:90px;  width:40px; height:40px; background:radial-gradient(circle, rgba(255,200,120,.8), rgba(255,200,120,0) 70%); animation-delay:-1s;"></div>
+  <div class="bokeh" style="left:57%; bottom:55px;  width:56px; height:56px; background:radial-gradient(circle, rgba(255,120,190,.8), rgba(255,120,190,0) 70%); animation-delay:-3s;"></div>
+  <div class="bokeh" style="left:70%; bottom:100px; width:36px; height:36px; background:radial-gradient(circle, rgba(140,210,255,.7), rgba(140,210,255,0) 70%); animation-delay:-5s;"></div>
+  <div class="bokeh" style="left:82%; bottom:60px;  width:52px; height:52px; background:radial-gradient(circle, rgba(255,200,120,.8), rgba(255,200,120,0) 70%); animation-delay:-2.5s;"></div>
+  <div class="bokeh" style="left:93%; bottom:95px;  width:42px; height:42px; background:radial-gradient(circle, rgba(255,120,190,.8), rgba(255,120,190,0) 70%); animation-delay:-3.5s;"></div>
+
+  <div class="container">
+
+    <div class="note-paper">
+      <h2 class="note">i have something for you my love 💌</h2>
+      <p class="note-desc">
+        aku harap kamu mau baca pesan ini ya 🥺
+      </p>
+    </div>
+
+    <button class="btn" onclick="openLetter()">
+      Baca pelan-pelan ya cantik 💖
+    </button>
+
+  </div>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+const ui = document.querySelector(".music-control");
+
+let isPlaying = false;
+
+const startTime = 0;
+const endTime = 186;
+
+/* autoplay */
+window.addEventListener("load", async () => {
+  try {
+    music.currentTime = startTime;
+    await music.play();
+    isPlaying = true;
+  } catch (e) {
+    console.log("Autoplay diblokir");
+  }
+});
+
+/* loop bagian lagu */
+music.addEventListener("timeupdate", () => {
+  if (music.currentTime >= endTime) {
+    music.currentTime = startTime;
+    music.play();
+  }
+});
+
+/* fallback klik */
+document.addEventListener("click", () => {
+  if (!isPlaying) {
+    music.currentTime = startTime;
+    music.play();
+    isPlaying = true;
+    ui.classList.remove("paused");
+  }
+});
+
+/* toggle music */
+function toggleMusic(){
+  if (music.paused) {
+    music.play();
+    isPlaying = true;
+    ui.classList.remove("paused");
+  } else {
+    music.pause();
+    isPlaying = false;
+    ui.classList.add("paused");
+  }
+}
+
+function openLetter(){
+  window.location.href = "gift1.html";
+}
+
+/* 💖 LOVE FALL EFFECT */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+
+  heart.innerHTML = "💖";
+
+  // posisi random
+  heart.style.left = Math.random() * 100 + "vw";
+
+  // ukuran random
+  heart.style.fontSize = (16 + Math.random() * 20) + "px";
+
+  // durasi random
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+  document.body.appendChild(heart);
+
+  // hapus setelah selesai animasi
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+/* jalankan terus */
+setInterval(createHeart, 400);
+
+</script>
+
+</body>
+</html>

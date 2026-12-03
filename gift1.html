@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pesan Pertama 💖</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Comic Sans MS", cursive;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+
+      /* SUNSET SKY */
+      background:linear-gradient(
+        to bottom,
+        #30265f 0%,
+        #68416f 25%,
+        #b65f7b 48%,
+        #e98583 70%,
+        #ffc18c 100%
+      );
+    }
+
+    /* 🔊 MUSIC CONTROL */
+    .music-control{
+      position:fixed;
+      top:20px;
+      left:20px;
+      z-index:999;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:10px 14px;
+      border-radius:40px;
+      background:rgba(0,0,0,0.25);
+      backdrop-filter:blur(8px);
+      cursor:pointer;
+    }
+
+    /* 💿 VINYL */
+    .vinyl{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background: radial-gradient(circle at center,
+        #111 20%,
+        #333 40%,
+        #000 70%
+      );
+      position:relative;
+
+      animation: spin 2s linear infinite;
+    }
+
+    /* lubang tengah */
+    .vinyl::after{
+      content:"";
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:10px;
+      height:10px;
+      background:#999;
+      border-radius:50%;
+      transform:translate(-50%, -50%);
+    }
+
+    /* pause state */
+    .paused .vinyl{
+      animation-play-state: paused;
+      opacity:0.5;
+    }
+
+    /* ROTATION */
+    @keyframes spin{
+      from{transform:rotate(0deg);}
+      to{transform:rotate(360deg);}
+    }
+
+    /* TEXT */
+    .music-title{
+      color:white;
+      font-size:14px;
+      font-weight:bold;
+      white-space:nowrap;
+    }
+
+    /* PIXEL SUN */
+    .sun{
+      position:absolute;
+      top:60px;
+      right:100px;
+      width:140px;
+      height:140px;
+      border-radius:50%;
+
+      /* SUNSET SUN */
+      background:linear-gradient(
+        to bottom,
+        #fff0ad 0%,
+        #ffd18c 45%,
+        #ff9b83 100%
+      );
+
+      box-shadow:
+        0 0 0 10px rgba(255,213,153,0.35),
+        0 0 40px rgba(255,190,139,0.9),
+        0 0 80px rgba(255,150,130,0.5);
+
+      animation:sunFloat 4s ease-in-out infinite;
+    }
+
+    /* CLOUD */
+    .cloud{
+      position:absolute;
+      width:180px;
+      height:60px;
+
+      /* WARM SUNSET CLOUDS */
+      background:#ffe1cf;
+      border-radius:50px;
+      box-shadow:
+        30px -15px #ffe1cf,
+        70px -10px #ffe1cf,
+        100px 0 #ffe1cf;
+
+      opacity:0.9;
+      animation:cloudMove linear infinite;
+    }
+
+    .c1{top:80px;left:-300px;animation-duration:20s;}
+    .c2{top:180px;left:-500px;transform:scale(.8);animation-duration:28s;}
+    .c3{top:320px;left:-400px;transform:scale(.6);animation-duration:35s;}
+    .c4{top:120px;left:-700px;transform:scale(1);animation-duration:40s;}
+
+    /* MOUNTAIN */
+    .mountain{
+      position:absolute;
+      bottom:0;
+      width:100%;
+      height:300px;
+
+      /* DISTANT SUNSET MOUNTAIN */
+      background:#745078;
+
+      clip-path:polygon(
+        0% 100%,10% 70%,20% 100%,35% 55%,
+        50% 100%,65% 60%,80% 100%,100% 50%,100% 100%);
+    }
+
+    .mountain2{
+      position:absolute;
+      bottom:0;
+      width:100%;
+      height:220px;
+
+      /* FOREGROUND MOUNTAIN */
+      background:#49365e;
+
+      clip-path:polygon(
+        0% 100%,15% 65%,30% 100%,50% 50%,
+        70% 100%,85% 70%,100% 100%);
+    }
+
+    /* CARD */
+    .card{
+      position:relative;
+      z-index:5;
+      width:420px;
+      padding:40px 30px;
+      border-radius:30px;
+
+      background:rgba(255,255,255,0.2);
+      backdrop-filter:blur(10px);
+
+      border:3px solid rgba(255,255,255,0.4);
+      text-align:center;
+    }
+
+    .card h1{
+      color:white;
+      font-size:42px;
+      text-shadow:3px 3px 0 #ff9fcf;
+    }
+
+    .card p{
+      margin-top:20px;
+      color:white;
+      font-size:18px;
+      line-height:1.7;
+    }
+
+    .gift-btn{
+      margin-top:30px;
+      padding:16px 40px;
+      border:none;
+      border-radius:50px;
+      background:#ff5fa2;
+      color:white;
+      font-size:20px;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .btn{
+      padding:18px 45px;
+      border:none;
+      border-radius:50px;
+      background:#ff4f81;
+      color:white;
+      font-size:24px;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 0 15px rgba(255,79,129,0.5);
+      animation:buttonFloat 2s ease-in-out infinite;
+    }
+
+    .gift-btn:hover{
+      transform:scale(1.08);
+      background:#ff3d8d;
+    }
+
+    @keyframes cloudMove{
+      from{transform:translateX(-300px);}
+      to{transform:translateX(1800px);}
+    }
+
+    @keyframes sunFloat{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+    }
+
+    @keyframes buttonFloat{
+      0%,100%{transform:translateY(0px);}
+      50%{transform:translateY(-8px);}
+    }
+
+    /* 🌈 SUNSET COLOR ARC */
+    .rainbow {
+      position: absolute;
+      top: 180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 450px;
+
+      border-radius: 50%;
+
+      /* WARM SUNSET COLORS */
+      background: conic-gradient(
+        from 180deg,
+        #ff8b78,
+        #ffb078,
+        #ffe0a0,
+        #ffb078,
+        #ff8b78
+      );
+
+      -webkit-mask: radial-gradient(circle at center bottom,
+        transparent 45%,
+        black 46%
+      );
+      mask: radial-gradient(circle at center bottom,
+        transparent 45%,
+        black 46%
+      );
+
+      opacity: 0.35;
+      filter: blur(40px);
+      animation: rainbowFloat 6s ease-in-out infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* animasi pelangi naik turun sedikit */
+    @keyframes rainbowFloat {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      50% {
+        transform: translateX(-50%) translateY(15px);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- 🔊 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music/beabadoobee - If You Want To.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC UI -->
+<div class="music-control" onclick="toggleMusic()">
+  <div class="vinyl"></div>
+  <span class="music-title">If You Want To - beabadoobee</span>
+</div>
+
+<div class="rainbow"></div>
+
+<!-- SUN -->
+<div class="sun"></div>
+
+<!-- CLOUD -->
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+<div class="cloud c4"></div>
+
+<!-- MOUNTAIN -->
+<div class="mountain"></div>
+<div class="mountain2"></div>
+
+<!-- CARD -->
+<div class="card">
+
+  <h1>For You, My Love 💖</h1>
+
+  <p> Rani Anggraeni <br><br> Orang Yang Paling Kusayang Dan Kucinta 
+    <p></p>  maafin aku ya karena pernah nyakitin perasaan kamu dan ngebuat perasaan kamu gak nyaman.
+    tapi aku minta sama kamu kak untuk baca ini ya, dengan sangat rendah hati aku minta sama kamu untuk memikirkan lagi tentang hubungan kita yang sebelumnya.
+    bisakah kita sama-sama menurunkan ego kita untuk memperbaiki hubungan kita, sama-sama kita lewati jalan nya dan kita coba untuk terus tumbuh bersama.
+    kita coba perbaiki semua hal yang sebelumnya masih belum bisa di perbaiki perlahan bersama, kita lewati badai nya bareng-bareng. <3 </p>
+
+  <button class="btn" onclick="openLetter()">
+      Press For Next 😉
+    </button>
+
+</div>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+const ui = document.querySelector(".music-control");
+
+let isPlaying = false;
+
+const startTime = 60;
+const endTime = 186;
+
+/* autoplay */
+window.addEventListener("load", async () => {
+  try {
+    music.currentTime = startTime;
+    await music.play();
+    isPlaying = true;
+  } catch (e) {
+    console.log("Autoplay diblokir");
+  }
+});
+
+/* loop bagian lagu */
+music.addEventListener("timeupdate", () => {
+  if (music.currentTime >= endTime) {
+    music.currentTime = startTime;
+    music.play();
+  }
+});
+
+/* fallback klik */
+document.addEventListener("click", () => {
+  if (!isPlaying) {
+    music.currentTime = startTime;
+    music.play();
+    isPlaying = true;
+    ui.classList.remove("paused");
+  }
+});
+
+/* toggle music */
+function toggleMusic(){
+  if (music.paused) {
+    music.play();
+    isPlaying = true;
+    ui.classList.remove("paused");
+  } else {
+    music.pause();
+    isPlaying = false;
+    ui.classList.add("paused");
+  }
+}
+
+function openLetter(){
+  window.location.href = "gift2.html";
+}
+
+</script>
+
+</body>
+</html>
